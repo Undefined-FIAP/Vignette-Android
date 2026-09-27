@@ -28,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale.Companion.Crop
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -69,7 +70,7 @@ fun WineProductCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(126.dp),
-                    contentScale = androidx.compose.ui.layout.ContentScale.Fit
+                    contentScale = Crop
                 )
                 Surface(
                     modifier = Modifier
