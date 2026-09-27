@@ -1,5 +1,6 @@
 package com.fiap.br.vignette.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -28,6 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -41,16 +44,17 @@ import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 private val Ink = Color(0xFF302829)
 private val MutedInk = Color(0xFF817779)
-private val Cream = Color(0xFFF5EEE5)
 
 @Composable
 fun WineProductCard(
     name: String,
     detail: String,
     price: String,
-    imageRes: Int,
+    @DrawableRes imageRes: Int,
     tags: List<String>,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onFavoriteClick: () -> Unit = {},
+    onAddClick: () -> Unit = {}
 ) {
     Card(
         modifier = modifier.width(222.dp),
@@ -68,7 +72,7 @@ fun WineProductCard(
             ) {
                 Image(
                     painter = painterResource(imageRes),
-                    contentDescription = "Garrafa de $name",
+                    contentDescription = stringResource(R.string.wine_bottle_accessibility, name),
                     modifier = Modifier.fillMaxWidth().height(126.dp),
                     contentScale = androidx.compose.ui.layout.ContentScale.Fit
                 )
@@ -77,10 +81,10 @@ fun WineProductCard(
                     shape = CircleShape,
                     color = Color.White.copy(alpha = .86f)
                 ) {
-                    Box(contentAlignment = Alignment.Center) {
+                    IconButton(onClick = onFavoriteClick) {
                         Icon(
                             imageVector = Icons.Outlined.FavoriteBorder,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.wine_favorite_accessibility, name),
                             modifier = Modifier.size(18.dp),
                             tint = VignettePrimary
                         )
@@ -125,9 +129,8 @@ fun WineProductCard(
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)
             )
             Button(
-                onClick = {},
+                onClick = onAddClick,
                 modifier = Modifier.fillMaxWidth().padding(top = 9.dp).height(48.dp),
-                enabled = false,
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = VignettePrimary,
@@ -137,7 +140,7 @@ fun WineProductCard(
                 )
             ) {
                 Text(
-                    text = "Adicionar ao carrinho",
+                    text = stringResource(R.string.wine_add_to_cart),
                     style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
                     maxLines = 1
                 )
@@ -151,11 +154,11 @@ fun WineProductCard(
 private fun WineProductCardPreview() {
     VignetteTheme {
         WineProductCard(
-            name = "Château Luminaire",
-            detail = "Cabernet Sauvignon, 2021",
-            price = "$145.00",
+            name = stringResource(R.string.wine_luminaire_name),
+            detail = stringResource(R.string.wine_luminaire_detail),
+            price = stringResource(R.string.wine_luminaire_price),
             imageRes = R.drawable.image_wine_1,
-            tags = listOf("Aveludado", "Carvalho"),
+            tags = listOf(stringResource(R.string.wine_tag_velvety), stringResource(R.string.wine_tag_oak)),
             modifier = Modifier.padding(16.dp)
         )
     }

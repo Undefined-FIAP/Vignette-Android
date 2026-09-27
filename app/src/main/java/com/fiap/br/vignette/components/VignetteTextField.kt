@@ -6,10 +6,12 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
+import com.fiap.br.vignette.R
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 @Composable
@@ -37,6 +39,6 @@ fun VignetteTextField(
 @Composable
 private fun VignetteTextFieldPreview() {
     VignetteTheme {
-        VignetteTextField(value = "", onValueChange = {}, label = "Email")
+        VignetteTextField(value = "", onValueChange = {}, label = stringResource(R.string.auth_email))
     }
 }

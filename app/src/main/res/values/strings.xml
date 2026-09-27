@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Vignette</string>
+    <string name="app_name" translatable="false">Vignette</string>
     <string name="login_title">Entre na sua conta</string>
     <string name="login_description">Descubra novos rótulos e aproveite cada taça.</string>
     <string name="login_action">Entrar</string>
@@ -11,4 +11,43 @@
     <string name="auth_name">Nome</string>
     <string name="auth_email">Email</string>
     <string name="auth_password">Senha</string>
+    <string name="toast_cart">Carrinho em breve.</string>
+    <string name="toast_navigation">Esta seção estará disponível em breve.</string>
+    <string name="toast_sommelier">Sommelier em breve.</string>
+    <string name="toast_search">Busca em breve.</string>
+    <string name="toast_view_all">Mais rótulos em breve.</string>
+    <string name="toast_favorite">Favorito em breve.</string>
+    <string name="toast_add_cart">Adição ao carrinho em breve.</string>
+    <string name="search_hint">Pergunte qualquer coisa</string>
+    <string name="search_accessibility">Buscar rótulos</string>
+    <string name="cart_accessibility">Carrinho</string>
+    <string name="sommelier_accessibility">Perguntar ao sommelier</string>
+    <string name="navigation_home">Início</string>
+    <string name="navigation_collections">Coleções</string>
+    <string name="navigation_community">Comunidade</string>
+    <string name="navigation_cellar">Adega</string>
+    <string name="home_hero_subtitle">O prazer de descobrir</string>
+    <string name="home_hero_title">Descubra sua\nSafra Perfeita</string>
+    <string name="home_featured_title">Seleções em Destaque</string>
+    <string name="home_view_all">Ver Todos +</string>
+    <string name="home_editorial_title">Cada garrafa conta uma história.</string>
+    <string name="home_editorial_subtitle">Encontre a sua próxima favorita.</string>
+    <string name="wine_bottle_accessibility">Garrafa de %1$s</string>
+    <string name="wine_favorite_accessibility">Favoritar %1$s</string>
+    <string name="wine_add_to_cart">Adicionar ao carrinho</string>
+    <string name="wine_luminaire_name" translatable="false">Château Luminaire</string>
+    <string name="wine_luminaire_detail" translatable="false">Cabernet Sauvignon, 2021</string>
+    <string name="wine_luminaire_price" translatable="false">$145.00</string>
+    <string name="wine_reves_name" translatable="false">Domaine des Rêves</string>
+    <string name="wine_reves_detail" translatable="false">Pinot Noir, 2018</string>
+    <string name="wine_reves_price" translatable="false">$89.00</string>
+    <string name="wine_antico_name" translatable="false">Valle Antico</string>
+    <string name="wine_antico_detail" translatable="false">Chardonnay, 2022</string>
+    <string name="wine_antico_price" translatable="false">$112.00</string>
+    <string name="wine_tag_velvety">Aveludado</string>
+    <string name="wine_tag_oak">Carvalho</string>
+    <string name="wine_tag_fruity">Frutado</string>
+    <string name="wine_tag_elegant">Elegante</string>
+    <string name="wine_tag_fresh">Fresco</string>
+    <string name="wine_tag_creamy">Cremoso</string>
 </resources>

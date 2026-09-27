@@ -1,16 +1,17 @@
-package com.fiap.br.vignette.components
+package com.fiap.br.vignette.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.background
-import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -30,40 +31,102 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.fiap.br.vignette.R
+import com.fiap.br.vignette.navigation.ScreenRoutes
 import com.fiap.br.vignette.ui.theme.VignettePrimary
 import com.fiap.br.vignette.ui.theme.VignetteTheme
+import androidx.compose.ui.res.stringResource
+
+@Composable
+fun MainScreen(
+    showToast: (message: String) -> Unit
+) {
+    val nav = rememberNavController()
+    val current by nav.currentBackStackEntryAsState()
+    val isHome = current?.destination?.route == ScreenRoutes.Home.route
+    val resources = LocalResources.current
+    val cartMessage = stringResource(R.string.toast_cart)
+    val navigationMessage = stringResource(R.string.toast_navigation)
+    val sommelierMessage = stringResource(R.string.toast_sommelier)
+
+    Scaffold(
+        modifier = Modifier.fillMaxSize(),
+        topBar = {
+            if (isHome) {
+                VignetteTopAppBar(onCartClick = { showToast(cartMessage) })
+            }
+        },
+        bottomBar = { if (isHome) VignetteBottomAppBar(onItemClick = { showToast(navigationMessage) }) },
+        floatingActionButton = {
+            if (isHome) SommelierFloatingActionButton(onClick = {
+                showToast(sommelierMessage)
+            })
+        }
+    ) { padding ->
+        NavHost(
+            navController = nav,
+            startDestination = ScreenRoutes.Login.route,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            composable(ScreenRoutes.Login.route) {
+                LoginScreen(
+                    { nav.navigate(ScreenRoutes.Home.route) },
+                    { nav.navigate(ScreenRoutes.Register.route) })
+            }
+            composable(ScreenRoutes.Register.route) {
+                RegisterScreen({
+                    nav.popBackStack(
+                        ScreenRoutes.Login.route,
+                        false
+                    )
+                }, { nav.popBackStack() })
+            }
+            composable(ScreenRoutes.Home.route) { HomeScreen(onNotice = { showToast(resources.getString(it)) }) }
+        }
+    }
+}
+
 
 private val MutedInk = Color(0xFF817779)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun VignetteTopAppBar(modifier: Modifier = Modifier) {
+fun VignetteTopAppBar(modifier: Modifier = Modifier, onCartClick: () -> Unit = {}) {
     CenterAlignedTopAppBar(
         modifier = modifier,
         title = {
             Text(
-                text = "Vignette",
+                text = stringResource(R.string.app_name),
                 color = VignettePrimary,
                 style = MaterialTheme.typography.titleLarge.copy(fontSize = 27.sp)
             )
         },
         actions = {
             IconButton(
-                onClick = {},
-                enabled = false,
+                onClick = onCartClick,
                 colors = IconButtonDefaults.iconButtonColors(disabledContentColor = Color(0xFF302829))
             ) {
                 BadgedBox(badge = { Badge(containerColor = Color(0xFF765C35)) }) {
-                    Icon(Icons.Outlined.ShoppingCart, contentDescription = "Carrinho")
+                    Icon(Icons.Outlined.ShoppingCart, contentDescription = stringResource(R.string.cart_accessibility))
                 }
             }
         }
@@ -71,7 +134,7 @@ fun VignetteTopAppBar(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun VignetteBottomAppBar(modifier: Modifier = Modifier) {
+private fun VignetteBottomAppBar(modifier: Modifier = Modifier, onItemClick: () -> Unit = {}) {
     BottomAppBar(
         modifier = modifier,
         containerColor = Color.White,
@@ -80,22 +143,44 @@ fun VignetteBottomAppBar(modifier: Modifier = Modifier) {
         contentPadding = PaddingValues(horizontal = 8.dp)
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().height(64.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(64.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BottomBarItem("Início", Icons.Outlined.Home, selected = true, Modifier.weight(1f))
-            BottomBarItem("Coleções", Icons.Outlined.GridView, selected = false, Modifier.weight(1f))
-            BottomBarItem("Comunidade", Icons.Outlined.Groups, selected = false, Modifier.weight(1f))
-            BottomBarItem("Adega", Icons.Outlined.WineBar, selected = false, Modifier.weight(1f))
+            BottomBarItem(stringResource(R.string.navigation_home), Icons.Outlined.Home, true, onItemClick, Modifier.weight(1f))
+            BottomBarItem(
+                stringResource(R.string.navigation_collections),
+                Icons.Outlined.GridView,
+                false,
+                onItemClick,
+                Modifier.weight(1f)
+            )
+            BottomBarItem(
+                stringResource(R.string.navigation_community),
+                Icons.Outlined.Groups,
+                false,
+                onItemClick,
+                Modifier.weight(1f)
+            )
+            BottomBarItem(stringResource(R.string.navigation_cellar), Icons.Outlined.WineBar, false, onItemClick, Modifier.weight(1f))
         }
     }
 }
 
 @Composable
-private fun BottomBarItem(label: String, icon: ImageVector, selected: Boolean, modifier: Modifier = Modifier) {
+private fun BottomBarItem(
+    label: String,
+    icon: ImageVector,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val tint = if (selected) VignettePrimary else MutedInk
     Column(
-        modifier = modifier.height(64.dp),
+        modifier = modifier
+            .height(64.dp)
+            .clickable(onClick = onClick),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -123,19 +208,18 @@ private fun BottomBarItem(label: String, icon: ImageVector, selected: Boolean, m
 }
 
 @Composable
-fun SommelierFloatingActionButton(modifier: Modifier = Modifier) {
+fun SommelierFloatingActionButton(modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     FloatingActionButton(
-        onClick = {},
+        onClick = onClick,
         modifier = modifier,
         containerColor = VignettePrimary,
         contentColor = Color.White,
         shape = CircleShape
     ) {
-        Icon(Icons.Outlined.ChatBubbleOutline, contentDescription = "Perguntar ao sommelier")
+        Icon(Icons.Outlined.ChatBubbleOutline, contentDescription = stringResource(R.string.sommelier_accessibility))
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Preview(showBackground = true)
 @Composable
 private fun VignetteTopAppBarPreview() {

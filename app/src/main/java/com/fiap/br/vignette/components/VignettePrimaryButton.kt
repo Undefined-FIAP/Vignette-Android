@@ -5,10 +5,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
+import com.fiap.br.vignette.R
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 @Composable
@@ -25,5 +26,5 @@ fun VignettePrimaryButton(
 @Preview(showBackground = true)
 @Composable
 private fun VignettePrimaryButtonPreview() {
-    VignetteTheme { VignettePrimaryButton(text = "Criar conta", onClick = {}) }
+    VignetteTheme { VignettePrimaryButton(text = stringResource(R.string.register_action), onClick = {}) }
 }
