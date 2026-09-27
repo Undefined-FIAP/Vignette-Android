@@ -1,3 +1,14 @@
 <resources>
     <string name="app_name">Vignette</string>
+    <string name="login_title">Entre na sua conta</string>
+    <string name="login_description">Descubra novos rótulos e aproveite cada taça.</string>
+    <string name="login_action">Entrar</string>
+    <string name="login_create_account">Criar conta</string>
+    <string name="register_title">Crie sua conta</string>
+    <string name="register_description">Comece sua jornada pelo mundo dos vinhos.</string>
+    <string name="register_action">Criar conta</string>
+    <string name="register_back_to_login">Já tenho uma conta</string>
+    <string name="auth_name">Nome</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Senha</string>
 </resources>

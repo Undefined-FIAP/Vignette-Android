@@ -11,16 +11,19 @@ import com.fiap.br.vignette.screens.RegisterScreen
 fun AppNavigation() {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = ScreenRoutes.Login) {
-        composable<ScreenRoutes.Login> {
-            LoginScreen(onCreateAccountClick = { navController.navigate(ScreenRoutes.Register) })
+    NavHost(navController = navController, startDestination = ScreenRoutes.Login.route) {
+        composable(ScreenRoutes.Login.route) {
+            LoginScreen(
+                onLoginClick = { navController.navigate(ScreenRoutes.Home.route) },
+                onCreateAccountClick = { navController.navigate(ScreenRoutes.Register.route) }
+            )
         }
-        composable<ScreenRoutes.Register> {
+        composable(ScreenRoutes.Register.route) {
             RegisterScreen(
-                onRegisterClick = { navController.popBackStack(ScreenRoutes.Login, false) },
+                onRegisterClick = { navController.popBackStack(ScreenRoutes.Login.route, false) },
                 onBackToLoginClick = { navController.popBackStack() }
             )
         }
-        composable<ScreenRoutes.Home> { HomeScreen() }
+        composable(ScreenRoutes.Home.route) { HomeScreen() }
     }
 }

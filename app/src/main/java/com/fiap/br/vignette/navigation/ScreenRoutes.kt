@@ -1,11 +1,11 @@
 package com.fiap.br.vignette.navigation
 
-sealed class ScreenRoutes {
+sealed class ScreenRoutes(val route: String) {
 
-    data object Login : ScreenRoutes()
+    data object Login : ScreenRoutes("login")
 
-    data object Register : ScreenRoutes()
+    data object Register : ScreenRoutes("register")
 
-    data object Home : ScreenRoutes()
+    data object Home : ScreenRoutes("home")
 
 }

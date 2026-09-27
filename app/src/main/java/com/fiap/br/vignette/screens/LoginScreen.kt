@@ -6,61 +6,74 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.fiap.br.vignette.R
 import com.fiap.br.vignette.components.VignetteLogo
 import com.fiap.br.vignette.components.VignettePrimaryButton
 import com.fiap.br.vignette.components.VignetteTextField
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 @Composable
-fun LoginScreen(onCreateAccountClick: () -> Unit, modifier: Modifier = Modifier) {
+fun LoginScreen(
+    onLoginClick: () -> Unit,
+    onCreateAccountClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     var email by rememberSaveable { mutableStateOf("") }
     var password by rememberSaveable { mutableStateOf("") }
 
-    Column(
-        modifier = modifier.fillMaxSize().padding(horizontal = 24.dp, vertical = 32.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        VignetteLogo()
+    BoxWithConstraints(modifier = modifier.fillMaxSize().imePadding()) {
+        val scrollState = rememberScrollState()
+        Column(
+            modifier = Modifier
+                .widthIn(max = 480.dp)
+                .fillMaxWidth()
+                .align(Alignment.Center)
+                .verticalScroll(scrollState)
+                .padding(horizontal = 24.dp, vertical = 32.dp),
+            verticalArrangement = Arrangement.Center
+        ) {
         Spacer(Modifier.height(12.dp))
-        Text("Entrar", style = MaterialTheme.typography.headlineSmall)
+        VignetteLogo()
         Spacer(Modifier.height(32.dp))
-        VignetteTextField(
-            value = email,
-            onValueChange = { email = it },
-            label = "Email",
-            modifier = Modifier.fillMaxWidth(),
-            keyboardType = KeyboardType.Email
-        )
+        Text(stringResource(R.string.login_title), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
+        Spacer(Modifier.height(8.dp))
+        Text(stringResource(R.string.login_description), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Spacer(Modifier.height(32.dp))
+        VignetteTextField(email, { email = it }, stringResource(R.string.auth_email), Modifier.fillMaxWidth(), KeyboardType.Email)
         Spacer(Modifier.height(16.dp))
-        VignetteTextField(
-            value = password,
-            onValueChange = { password = it },
-            label = "Senha",
-            modifier = Modifier.fillMaxWidth(),
-            keyboardType = KeyboardType.Password,
-            isPassword = true
-        )
-        Spacer(Modifier.height(24.dp))
-        VignettePrimaryButton(text = "Criar conta", onClick = onCreateAccountClick)
+        VignetteTextField(password, { password = it }, stringResource(R.string.auth_password), Modifier.fillMaxWidth(), KeyboardType.Password, isPassword = true)
+        Spacer(Modifier.height(28.dp))
+        VignettePrimaryButton(text = stringResource(R.string.login_action), onClick = onLoginClick)
+        Spacer(Modifier.height(8.dp))
+        TextButton(onClick = onCreateAccountClick, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.login_create_account))
+        }
+        }
     }
 }
 
 @Preview(showBackground = true)
 @Composable
 private fun LoginScreenPreview() {
-    VignetteTheme { LoginScreen(onCreateAccountClick = {}) }
+    VignetteTheme { LoginScreen(onLoginClick = {}, onCreateAccountClick = {}) }
 }
