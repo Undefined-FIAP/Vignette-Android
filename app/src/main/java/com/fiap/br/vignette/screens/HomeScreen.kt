@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fiap.br.vignette.R
 import com.fiap.br.vignette.components.WineProductCard
+import com.fiap.br.vignette.components.WinePairingSection
 import com.fiap.br.vignette.model.WineProduct
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
@@ -87,6 +88,7 @@ fun HomeScreen(
         SearchBar(onNotice)
         FeaturedSection(onNotice)
         EditorialNote()
+        WinePairingSection()
         Spacer(Modifier.height(72.dp))
     }
 }

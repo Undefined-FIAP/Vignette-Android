@@ -37,9 +37,9 @@ import com.fiap.br.vignette.ui.theme.VignetteTheme
 fun VignetteBottomAppBar(modifier: Modifier = Modifier, onItemClick: () -> Unit = {}) {
     BottomAppBar(
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.surface,
+        containerColor = MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-        tonalElevation = 3.dp,
+        tonalElevation = 0.dp,
         contentPadding = PaddingValues(horizontal = 8.dp)
     ) {
         Row(

@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="pt-BR">
     <string name="app_name" translatable="false">Vignette</string>
     <string name="login_title">Entre na sua conta</string>
     <string name="login_description">Descubra novos rótulos e aproveite cada taça.</string>
@@ -11,6 +11,26 @@
     <string name="auth_name">Nome</string>
     <string name="auth_email">Email</string>
     <string name="auth_password">Senha</string>
+    <string name="auth_hero_eyebrow">DESCUBRA. APRECIE. COMPARTILHE.</string>
+    <string name="login_hero_title">Boas histórias começam\ncom uma taça.</string>
+    <string name="register_hero_title">Seu próximo brinde\ncomeça aqui.</string>
+    <string name="auth_footer">Novos rótulos. Boas companhias. Grandes momentos.</string>
+    <string name="auth_show_password">Mostrar senha</string>
+    <string name="auth_hide_password">Ocultar senha</string>
+    <string name="login_new_here">Sua primeira taça por aqui?</string>
+    <string name="register_member">Já faz parte do Vignette?</string>
+    <string name="pairing_eyebrow">À MESA COM VIGNETTE</string>
+    <string name="pairing_title">Combinações que encantam</string>
+    <string name="pairing_description">Uma boa escolha transforma uma refeição em um momento especial.</string>
+    <string name="pairing_pasta_title">Uma noite de massas</string>
+    <string name="pairing_pasta_wine">Merlot · Tinto macio</string>
+    <string name="pairing_pasta_detail">Molho de tomate, ervas frescas e um Merlot frutado: uma combinação acolhedora.</string>
+    <string name="pairing_cheese_title">Queijos &amp; conversa</string>
+    <string name="pairing_cheese_wine">Chardonnay · Branco cremoso</string>
+    <string name="pairing_cheese_detail">Queijos suaves, como brie, ganham companhia na textura de um Chardonnay.</string>
+    <string name="pairing_sea_title">Leve como o fim de tarde</string>
+    <string name="pairing_sea_wine">Sauvignon Blanc · Branco fresco</string>
+    <string name="pairing_sea_detail">Peixes grelhados e saladas cítricas combinam com a acidez de um Sauvignon Blanc.</string>
     <string name="toast_cart">Carrinho em breve.</string>
     <string name="toast_navigation">Esta seção estará disponível em breve.</string>
     <string name="toast_sommelier">Sommelier em breve.</string>

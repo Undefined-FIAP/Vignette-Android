@@ -11,6 +11,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -24,6 +25,12 @@ import com.fiap.br.vignette.ui.theme.VignetteTheme
 fun VignetteTopAppBar(modifier: Modifier = Modifier, onCartClick: () -> Unit = {}) {
     CenterAlignedTopAppBar(
         modifier = modifier,
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = MaterialTheme.colorScheme.background,
+            scrolledContainerColor = MaterialTheme.colorScheme.background,
+            titleContentColor = MaterialTheme.colorScheme.primary,
+            actionIconContentColor = MaterialTheme.colorScheme.primary
+        ),
         title = {
             Text(
                 text = stringResource(R.string.app_name),
@@ -35,6 +42,7 @@ fun VignetteTopAppBar(modifier: Modifier = Modifier, onCartClick: () -> Unit = {
             IconButton(
                 onClick = onCartClick,
                 colors = IconButtonDefaults.iconButtonColors(
+                    contentColor = MaterialTheme.colorScheme.primary,
                     disabledContentColor = MaterialTheme.colorScheme.onSurface
                 )
             ) {
