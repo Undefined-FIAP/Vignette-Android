@@ -33,3 +33,8 @@ val VignetteOnSurfaceDark = Color(0xFFF4E7E8)
 val VignetteSurfaceVariantDark = Color(0xFF514347)
 val VignetteOnSurfaceVariantDark = Color(0xFFD8C2C7)
 val VignetteOutlineDark = Color(0xFF9E858B)
+
+val VignetteInk = Color(0xFF302829)
+val VignetteMutedInk = Color(0xFF817779)
+val VignettePrimaryContainer = Color(0xFFF2E6E8)
+val VignetteOutlineVariant = Color(0xFFEDE7E1)

@@ -15,12 +15,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -28,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -37,13 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fiap.br.vignette.R
-import com.fiap.br.vignette.ui.theme.VignettePrimary
-import com.fiap.br.vignette.ui.theme.VignetteSecondary
-import com.fiap.br.vignette.ui.theme.VignetteSurfaceVariant
 import com.fiap.br.vignette.ui.theme.VignetteTheme
-
-private val Ink = Color(0xFF302829)
-private val MutedInk = Color(0xFF817779)
 
 @Composable
 fun WineProductCard(
@@ -59,7 +52,7 @@ fun WineProductCard(
     Card(
         modifier = modifier.width(222.dp),
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = Color.White),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(modifier = Modifier.padding(12.dp)) {
@@ -73,20 +66,25 @@ fun WineProductCard(
                 Image(
                     painter = painterResource(imageRes),
                     contentDescription = stringResource(R.string.wine_bottle_accessibility, name),
-                    modifier = Modifier.fillMaxWidth().height(126.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(126.dp),
                     contentScale = androidx.compose.ui.layout.ContentScale.Fit
                 )
                 Surface(
-                    modifier = Modifier.align(Alignment.TopEnd).padding(8.dp).size(30.dp),
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(8.dp)
+                        .size(30.dp),
                     shape = CircleShape,
-                    color = Color.White.copy(alpha = .86f)
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = .86f)
                 ) {
                     IconButton(onClick = onFavoriteClick) {
                         Icon(
                             imageVector = Icons.Outlined.FavoriteBorder,
                             contentDescription = stringResource(R.string.wine_favorite_accessibility, name),
                             modifier = Modifier.size(18.dp),
-                            tint = VignettePrimary
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 }
@@ -96,11 +94,11 @@ fun WineProductCard(
                 horizontalArrangement = Arrangement.spacedBy(5.dp)
             ) {
                 tags.forEach { tag ->
-                    Surface(color = VignetteSurfaceVariant, shape = RoundedCornerShape(50)) {
+                    Surface(color = MaterialTheme.colorScheme.surfaceVariant, shape = RoundedCornerShape(50)) {
                         Text(
                             tag,
                             modifier = Modifier.padding(horizontal = 7.dp, vertical = 4.dp),
-                            color = VignetteSecondary,
+                            color = MaterialTheme.colorScheme.secondary,
                             style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp, lineHeight = 12.sp)
                         )
                     }
@@ -109,7 +107,7 @@ fun WineProductCard(
             Text(
                 text = name,
                 modifier = Modifier.padding(top = 8.dp),
-                color = Ink,
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -117,7 +115,7 @@ fun WineProductCard(
             Text(
                 text = detail,
                 modifier = Modifier.padding(top = 3.dp),
-                color = MutedInk,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 10.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -125,18 +123,21 @@ fun WineProductCard(
             Text(
                 text = price,
                 modifier = Modifier.padding(top = 9.dp),
-                color = VignettePrimary,
+                color = MaterialTheme.colorScheme.primary,
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp)
             )
             Button(
                 onClick = onAddClick,
-                modifier = Modifier.fillMaxWidth().padding(top = 9.dp).height(48.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 9.dp)
+                    .height(48.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = VignettePrimary,
-                    contentColor = Color.White,
-                    disabledContainerColor = VignettePrimary,
-                    disabledContentColor = Color.White
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    disabledContainerColor = MaterialTheme.colorScheme.primary,
+                    disabledContentColor = MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Text(

@@ -16,43 +16,63 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.res.stringResource
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fiap.br.vignette.R
 import com.fiap.br.vignette.components.WineProductCard
-import com.fiap.br.vignette.ui.theme.VignettePrimary
-import com.fiap.br.vignette.ui.theme.VignetteTertiary
+import com.fiap.br.vignette.model.WineProduct
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
-private val Ink = Color(0xFF302829)
-private val MutedInk = Color(0xFF817779)
+private val featuredWines = listOf(
+    WineProduct(
+        nameRes = R.string.wine_luminaire_name,
+        detailRes = R.string.wine_luminaire_detail,
+        priceRes = R.string.wine_luminaire_price,
+        imageRes = R.drawable.image_wine_1,
+        tagRes = listOf(R.string.wine_tag_velvety, R.string.wine_tag_oak)
+    ),
+    WineProduct(
+        nameRes = R.string.wine_reves_name,
+        detailRes = R.string.wine_reves_detail,
+        priceRes = R.string.wine_reves_price,
+        imageRes = R.drawable.image_wine_3,
+        tagRes = listOf(R.string.wine_tag_fruity, R.string.wine_tag_elegant)
+    ),
+    WineProduct(
+        nameRes = R.string.wine_antico_name,
+        detailRes = R.string.wine_antico_detail,
+        priceRes = R.string.wine_antico_price,
+        imageRes = R.drawable.image_wine_2,
+        tagRes = listOf(R.string.wine_tag_fresh, R.string.wine_tag_creamy)
+    )
+)
 
 fun interface NoticeHandler {
     operator fun invoke(@StringRes messageRes: Int)
@@ -128,14 +148,22 @@ private fun SearchBar(onNotice: NoticeHandler) {
     OutlinedTextField(
         value = query,
         onValueChange = { query = it },
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(top = 16.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp)
+            .padding(top = 16.dp),
         shape = RoundedCornerShape(16.dp),
-        leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.search_accessibility)) },
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Outlined.Search,
+                contentDescription = stringResource(R.string.search_accessibility)
+            )
+        },
         placeholder = { Text(stringResource(R.string.search_hint)) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onNotice(R.string.toast_search) }),
-        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = Color(0xFFEDE7E1))
+        colors = OutlinedTextFieldDefaults.colors(unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant)
     )
 }
 
@@ -151,16 +179,18 @@ private fun FeaturedSection(onNotice: NoticeHandler) {
         ) {
             Text(
                 text = stringResource(R.string.home_featured_title),
-                color = Ink,
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleMedium.copy(fontSize = 18.sp),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            TextButton(onClick = { onNotice(R.string.toast_view_all) }) { Text(
-                text = stringResource(R.string.home_view_all),
-                color = VignettePrimary,
-                style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
-            ) }
+            TextButton(onClick = { onNotice(R.string.toast_view_all) }) {
+                Text(
+                    text = stringResource(R.string.home_view_all),
+                    color = MaterialTheme.colorScheme.primary,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium)
+                )
+            }
         }
         Row(
             modifier = Modifier
@@ -169,33 +199,17 @@ private fun FeaturedSection(onNotice: NoticeHandler) {
                 .padding(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            WineProductCard(
-                name = stringResource(R.string.wine_luminaire_name),
-                detail = stringResource(R.string.wine_luminaire_detail),
-                price = stringResource(R.string.wine_luminaire_price),
-                imageRes = R.drawable.image_wine_1,
-                tags = listOf(stringResource(R.string.wine_tag_velvety), stringResource(R.string.wine_tag_oak)),
-                onFavoriteClick = { onNotice(R.string.toast_favorite) },
-                onAddClick = { onNotice(R.string.toast_add_cart) }
-            )
-            WineProductCard(
-                name = stringResource(R.string.wine_reves_name),
-                detail = stringResource(R.string.wine_reves_detail),
-                price = stringResource(R.string.wine_reves_price),
-                imageRes = R.drawable.image_wine_3,
-                tags = listOf(stringResource(R.string.wine_tag_fruity), stringResource(R.string.wine_tag_elegant)),
-                onFavoriteClick = { onNotice(R.string.toast_favorite) },
-                onAddClick = { onNotice(R.string.toast_add_cart) }
-            )
-            WineProductCard(
-                name = stringResource(R.string.wine_antico_name),
-                detail = stringResource(R.string.wine_antico_detail),
-                price = stringResource(R.string.wine_antico_price),
-                imageRes = R.drawable.image_wine_2,
-                tags = listOf(stringResource(R.string.wine_tag_fresh), stringResource(R.string.wine_tag_creamy)),
-                onFavoriteClick = { onNotice(R.string.toast_favorite) },
-                onAddClick = { onNotice(R.string.toast_add_cart) }
-            )
+            featuredWines.forEach { wine ->
+                WineProductCard(
+                    name = stringResource(wine.nameRes),
+                    detail = stringResource(wine.detailRes),
+                    price = stringResource(wine.priceRes),
+                    imageRes = wine.imageRes,
+                    tags = wine.tagRes.map { stringResource(it) },
+                    onFavoriteClick = { onNotice(R.string.toast_favorite) },
+                    onAddClick = { onNotice(R.string.toast_add_cart) }
+                )
+            }
         }
     }
 }
@@ -213,18 +227,18 @@ private fun EditorialNote() {
                 .width(3.dp)
                 .height(34.dp)
                 .clip(RoundedCornerShape(50))
-                .background(VignetteTertiary)
+                .background(MaterialTheme.colorScheme.tertiary)
         )
         Spacer(Modifier.width(11.dp))
         Column {
             Text(
                 stringResource(R.string.home_editorial_title),
-                color = Ink,
+                color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium)
             )
             Text(
                 stringResource(R.string.home_editorial_subtitle),
-                color = MutedInk,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall
             )
         }
@@ -234,5 +248,7 @@ private fun EditorialNote() {
 @Preview(showBackground = true)
 @Composable
 private fun HomeScreenPreview() {
-    VignetteTheme { HomeScreen() }
+    VignetteTheme {
+        HomeScreen()
+    }
 }

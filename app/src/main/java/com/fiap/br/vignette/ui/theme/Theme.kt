@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 
 private val DarkColorScheme = darkColorScheme(
     primary = VignettePrimaryDark,
+    primaryContainer = VignetteSurfaceVariantDark,
     onPrimary = VignetteOnPrimaryDark,
     secondary = VignetteSecondaryDark,
     onSecondary = VignetteOnSecondaryDark,
@@ -19,11 +20,13 @@ private val DarkColorScheme = darkColorScheme(
     onSurface = VignetteOnSurfaceDark,
     surfaceVariant = VignetteSurfaceVariantDark,
     onSurfaceVariant = VignetteOnSurfaceVariantDark,
-    outline = VignetteOutlineDark
+    outline = VignetteOutlineDark,
+    outlineVariant = VignetteSurfaceVariantDark
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = VignettePrimary,
+    primaryContainer = VignettePrimaryContainer,
     onPrimary = VignetteOnPrimary,
     secondary = VignetteSecondary,
     onSecondary = VignetteOnSecondary,
@@ -32,10 +35,11 @@ private val LightColorScheme = lightColorScheme(
     background = VignetteBackground,
     onBackground = VignetteOnBackground,
     surface = VignetteSurface,
-    onSurface = VignetteOnSurface,
+    onSurface = VignetteInk,
     surfaceVariant = VignetteSurfaceVariant,
-    onSurfaceVariant = VignetteOnSurfaceVariant,
-    outline = VignetteOutline
+    onSurfaceVariant = VignetteMutedInk,
+    outline = VignetteOutline,
+    outlineVariant = VignetteOutlineVariant
 )
 
 @Composable

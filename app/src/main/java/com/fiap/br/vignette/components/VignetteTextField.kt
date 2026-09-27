@@ -30,7 +30,11 @@ fun VignetteTextField(
         label = { Text(label) },
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType),
-        visualTransformation = if (isPassword) PasswordVisualTransformation() else VisualTransformation.None,
+        visualTransformation = if (isPassword) {
+            PasswordVisualTransformation()
+        } else {
+            VisualTransformation.None
+        },
         shape = MaterialTheme.shapes.medium
     )
 }
@@ -39,6 +43,10 @@ fun VignetteTextField(
 @Composable
 private fun VignetteTextFieldPreview() {
     VignetteTheme {
-        VignetteTextField(value = "", onValueChange = {}, label = stringResource(R.string.auth_email))
+        VignetteTextField(
+            value = "",
+            onValueChange = {},
+            label = stringResource(R.string.auth_email)
+        )
     }
 }
