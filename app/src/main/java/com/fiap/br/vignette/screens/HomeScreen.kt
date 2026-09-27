@@ -1,6 +1,5 @@
 package com.fiap.br.vignette.screens
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -74,12 +73,11 @@ private val featuredWines = listOf(
     )
 )
 
-fun interface NoticeHandler {
-    operator fun invoke(@StringRes messageRes: Int)
-}
-
 @Composable
-fun HomeScreen(modifier: Modifier = Modifier, onNotice: NoticeHandler = NoticeHandler {}) {
+fun HomeScreen(
+    modifier: Modifier = Modifier,
+    onNotice: (Int) -> Unit = {}
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -143,7 +141,7 @@ private fun HeroSection() {
 }
 
 @Composable
-private fun SearchBar(onNotice: NoticeHandler) {
+private fun SearchBar(onNotice: (Int) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     OutlinedTextField(
         value = query,
@@ -168,7 +166,7 @@ private fun SearchBar(onNotice: NoticeHandler) {
 }
 
 @Composable
-private fun FeaturedSection(onNotice: NoticeHandler) {
+private fun FeaturedSection(onNotice: (Int) -> Unit) {
     Column(modifier = Modifier.padding(top = 26.dp)) {
         Row(
             modifier = Modifier
