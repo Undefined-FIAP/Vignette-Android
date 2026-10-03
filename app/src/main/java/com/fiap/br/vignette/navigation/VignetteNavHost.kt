@@ -55,7 +55,10 @@ fun VignetteNavHost(
             ProductDetailScreen(onAddToCellar = { showToast(resources.getString(R.string.toast_add_cellar)) })
         }
         composable(ScreenRoutes.OrderTracking.route) {
-            OrderTrackingScreen(onContactSupport = { showToast(resources.getString(R.string.toast_support)) })
+            OrderTrackingScreen(
+                onBackClick = { navController.popBackStack() },
+                onContactSupport = { showToast(resources.getString(R.string.toast_support)) }
+            )
         }
     }
 }

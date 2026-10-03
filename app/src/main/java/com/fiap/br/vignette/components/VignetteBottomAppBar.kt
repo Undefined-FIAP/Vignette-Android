@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.WineBar
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
@@ -65,13 +64,6 @@ fun VignetteBottomAppBar(
                 Icons.Outlined.Groups,
                 selectedRoute == ScreenRoutes.Community.route,
                 { onItemClick(ScreenRoutes.Community.route) },
-                Modifier.weight(1f)
-            )
-            BottomBarItem(
-                stringResource(R.string.navigation_orders),
-                Icons.Outlined.LocalShipping,
-                selectedRoute == ScreenRoutes.OrderTracking.route,
-                { onItemClick(ScreenRoutes.OrderTracking.route) },
                 Modifier.weight(1f)
             )
             BottomBarItem(

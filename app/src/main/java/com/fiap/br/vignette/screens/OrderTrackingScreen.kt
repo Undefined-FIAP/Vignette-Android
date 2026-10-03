@@ -1,6 +1,7 @@
 package com.fiap.br.vignette.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +14,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.Inventory2
@@ -20,6 +23,7 @@ import androidx.compose.material.icons.outlined.WineBar
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -40,12 +44,23 @@ import androidx.compose.ui.unit.sp
 import com.fiap.br.vignette.R
 
 @Composable
-fun OrderTrackingScreen(onContactSupport: () -> Unit, modifier: Modifier = Modifier) {
+fun OrderTrackingScreen(onBackClick: () -> Unit, onContactSupport: () -> Unit, modifier: Modifier = Modifier) {
     var deliveryInstructions by rememberSaveable { mutableStateOf("") }
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
-        Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.tracking_title), modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge.copy(fontSize = 27.sp, lineHeight = 30.sp), textAlign = TextAlign.Center)
-        Spacer(Modifier.height(20.dp))
+    Column(modifier.fillMaxSize()) {
+        Box(Modifier.fillMaxWidth().height(72.dp)) {
+            IconButton(onClick = onBackClick, modifier = Modifier.align(Alignment.CenterStart).padding(start = 12.dp)) {
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.tracking_back), tint = MaterialTheme.colorScheme.primary)
+            }
+            Text(
+                stringResource(R.string.tracking_title),
+                modifier = Modifier.align(Alignment.Center),
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleLarge.copy(fontSize = 25.sp, lineHeight = 28.sp),
+                textAlign = TextAlign.Center
+            )
+        }
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp)) {
+        Spacer(Modifier.height(10.dp))
         Card(Modifier.fillMaxWidth()) {
             Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(stringResource(R.string.tracking_order_number), style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold))
@@ -76,6 +91,7 @@ fun OrderTrackingScreen(onContactSupport: () -> Unit, modifier: Modifier = Modif
             }
         }
         Spacer(Modifier.height(26.dp))
+        }
     }
 }
 

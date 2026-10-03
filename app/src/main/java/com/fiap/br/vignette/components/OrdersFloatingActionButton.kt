@@ -4,7 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.ChatBubbleOutline
+import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -17,7 +17,7 @@ import com.fiap.br.vignette.R
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 @Composable
-fun SommelierFloatingActionButton(modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
+fun OrdersFloatingActionButton(modifier: Modifier = Modifier, onClick: () -> Unit = {}) {
     FloatingActionButton(
         onClick = onClick,
         modifier = modifier,
@@ -26,16 +26,16 @@ fun SommelierFloatingActionButton(modifier: Modifier = Modifier, onClick: () -> 
         shape = CircleShape
     ) {
         Icon(
-            imageVector = Icons.Outlined.ChatBubbleOutline,
-            contentDescription = stringResource(R.string.sommelier_accessibility)
+            imageVector = Icons.Outlined.LocalShipping,
+            contentDescription = stringResource(R.string.navigation_orders)
         )
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-private fun SommelierFloatingActionButtonPreview() {
+private fun OrdersFloatingActionButtonPreview() {
     VignetteTheme {
-        Box(Modifier.padding(16.dp)) { SommelierFloatingActionButton() }
+        Box(Modifier.padding(16.dp)) { OrdersFloatingActionButton() }
     }
 }

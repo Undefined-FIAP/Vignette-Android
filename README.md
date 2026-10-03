@@ -12,7 +12,7 @@ O app apresenta telas de Login e Registro, Home, Comunidade, detalhe de um vinho
 
 ## Fluxo do app
 
-O aplicativo inicia no Login. **Entrar** abre a Home; **Criar conta** leva ao Registro. Na Home, os cartões levam ao detalhe de exemplo. A barra inferior abre Início, Comunidade, Pedidos e Adega. No topo, a bolsa representa o carrinho e o ícone de perfil oferece a opção de sair para o Login.
+O aplicativo inicia no Login. **Entrar** abre a Home; **Criar conta** leva ao Registro. Na Home, os cartões levam ao detalhe de exemplo. A barra inferior abre Início, Comunidade e Adega. O botão flutuante abre Pedidos em tela cheia, com um controle para voltar. No topo das outras telas, a bolsa representa o carrinho e o ícone de perfil oferece a opção de sair para o Login.
 
 ```mermaid
 flowchart LR

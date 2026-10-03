@@ -11,7 +11,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.fiap.br.vignette.R
-import com.fiap.br.vignette.components.SommelierFloatingActionButton
+import com.fiap.br.vignette.components.OrdersFloatingActionButton
 import com.fiap.br.vignette.components.VignetteBottomAppBar
 import com.fiap.br.vignette.components.VignetteTopAppBar
 import com.fiap.br.vignette.navigation.ScreenRoutes
@@ -22,8 +22,7 @@ fun MainScreen(showToast: (message: String) -> Unit) {
     val navController = rememberNavController()
     val current by navController.currentBackStackEntryAsState()
     val route = current?.destination?.route
-    val isMainContent = route == ScreenRoutes.Home.route || route == ScreenRoutes.Community.route || route == ScreenRoutes.ProductDetail.route || route == ScreenRoutes.OrderTracking.route
-    val sommelierMessage = stringResource(R.string.toast_sommelier)
+    val isMainContent = route == ScreenRoutes.Home.route || route == ScreenRoutes.Community.route || route == ScreenRoutes.ProductDetail.route
     val cartMessage = stringResource(R.string.toast_cart)
 
     Scaffold(
@@ -53,7 +52,7 @@ fun MainScreen(showToast: (message: String) -> Unit) {
         },
         floatingActionButton = {
             if (isMainContent) {
-                SommelierFloatingActionButton(onClick = { showToast(sommelierMessage) })
+                OrdersFloatingActionButton(onClick = { navController.navigate(ScreenRoutes.OrderTracking.route) })
             }
         }
     ) { padding ->

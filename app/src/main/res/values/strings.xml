@@ -33,7 +33,6 @@
     <string name="pairing_sea_detail">Peixes grelhados e saladas cítricas combinam com a acidez de um Sauvignon Blanc.</string>
     <string name="toast_cart">Carrinho em breve.</string>
     <string name="toast_navigation">Esta seção estará disponível em breve.</string>
-    <string name="toast_sommelier">Sommelier em breve.</string>
     <string name="toast_search">Busca em breve.</string>
     <string name="toast_view_all">Mais rótulos em breve.</string>
     <string name="toast_favorite">Favorito em breve.</string>
@@ -41,7 +40,6 @@
     <string name="search_hint">Pergunte qualquer coisa</string>
     <string name="search_accessibility">Buscar rótulos</string>
     <string name="cart_accessibility">Carrinho</string>
-    <string name="sommelier_accessibility">Perguntar ao sommelier</string>
     <string name="navigation_home">Início</string>
     <string name="navigation_community">Comunidade</string>
     <string name="navigation_orders">Pedidos</string>
@@ -95,6 +93,7 @@
     <string name="detail_pairing_duck">Peito de pato assado</string>
     <string name="detail_pairing_cake">Torta de trufa de chocolate</string>
     <string name="tracking_title">A Jornada da\nGarrafa</string>
+    <string name="tracking_back">Voltar</string>
     <string name="tracking_order_number">PEDIDO #VN-88291</string>
     <string name="tracking_eta_label">Previsão de Chegada</string>
     <string name="tracking_eta_date">Sexta-feira, 25 de Out</string>
