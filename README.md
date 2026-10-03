@@ -19,26 +19,24 @@ flowchart LR
     Login -->|Entrar|Home
     Login -->|Criar conta|Registro
     Registro -->|Criar conta ou Já tenho uma conta|Login
-    Home --> Comunidade
-    Home --> Detalhe
-    Home --> Rastreamento
+    Home -->|Barra inferior|Comunidade
+    Home -->|Cartão ou barra inferior|Adega
+    Home -->|Botão flutuante|Pedidos
 ```
 
-### Login e Registro
-
-Formulários com campos de email e senha, opção de mostrar a senha e campo de nome no Registro.
+## Capturas de tela
 
 | Login | Registro |
 | --- | --- |
-| <img src="screenshots/login_screenshot.png" alt="Tela de Login" width="260"> | <img src="screenshots/register_screenshot.png" alt="Tela de Registro" width="260"> |
+| <img src="screenshots/screenshot_login.png" alt="Tela de Login" width="260"> | <img src="screenshots/screenshot_register.png" alt="Tela de Registro" width="260"> |
 
-### Home
-
-A Home reúne os vinhos em destaque e uma seção com sugestões de harmonização. Os cartões podem ser explorados deslizando horizontalmente; para acessar mais conteúdo, basta rolar a tela.
-
-| Vinhos em destaque | Harmonizações |
+| Início | Comunidade |
 | --- | --- |
-| <img src="screenshots/home_1_screenshot.png" alt="Home com os vinhos em destaque" width="260"> | <img src="screenshots/home_2_screenshot.png" alt="Home com as sugestões de harmonização" width="260"> |
+| <img src="screenshots/screenshot_home.png" alt="Tela inicial com vinhos em destaque" width="260"> | <img src="screenshots/screenshot_community.png" alt="Tela da Comunidade" width="260"> |
+
+| Adega | Pedidos |
+| --- | --- |
+| <img src="screenshots/screenshot_cellar.png" alt="Detalhe do vinho na Adega" width="260"> | <img src="screenshots/screenshot_order.png" alt="Rastreamento de pedido" width="260"> |
 
 ## Como executar
 
