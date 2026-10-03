@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.GridView
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LocalShipping
 import androidx.compose.material.icons.outlined.WineBar
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Icon
@@ -31,10 +31,15 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.fiap.br.vignette.R
+import com.fiap.br.vignette.navigation.ScreenRoutes
 import com.fiap.br.vignette.ui.theme.VignetteTheme
 
 @Composable
-fun VignetteBottomAppBar(modifier: Modifier = Modifier, onItemClick: () -> Unit = {}) {
+fun VignetteBottomAppBar(
+    modifier: Modifier = Modifier,
+    selectedRoute: String = ScreenRoutes.Home.route,
+    onItemClick: (String) -> Unit = {}
+) {
     BottomAppBar(
         modifier = modifier,
         containerColor = MaterialTheme.colorScheme.background,
@@ -51,29 +56,29 @@ fun VignetteBottomAppBar(modifier: Modifier = Modifier, onItemClick: () -> Unit 
             BottomBarItem(
                 stringResource(R.string.navigation_home),
                 Icons.Outlined.Home,
-                true,
-                onItemClick,
-                Modifier.weight(1f)
-            )
-            BottomBarItem(
-                stringResource(R.string.navigation_collections),
-                Icons.Outlined.GridView,
-                false,
-                onItemClick,
+                selectedRoute == ScreenRoutes.Home.route,
+                { onItemClick(ScreenRoutes.Home.route) },
                 Modifier.weight(1f)
             )
             BottomBarItem(
                 stringResource(R.string.navigation_community),
                 Icons.Outlined.Groups,
-                false,
-                onItemClick,
+                selectedRoute == ScreenRoutes.Community.route,
+                { onItemClick(ScreenRoutes.Community.route) },
+                Modifier.weight(1f)
+            )
+            BottomBarItem(
+                stringResource(R.string.navigation_orders),
+                Icons.Outlined.LocalShipping,
+                selectedRoute == ScreenRoutes.OrderTracking.route,
+                { onItemClick(ScreenRoutes.OrderTracking.route) },
                 Modifier.weight(1f)
             )
             BottomBarItem(
                 stringResource(R.string.navigation_cellar),
                 Icons.Outlined.WineBar,
-                false,
-                onItemClick,
+                selectedRoute == ScreenRoutes.ProductDetail.route,
+                { onItemClick(ScreenRoutes.ProductDetail.route) },
                 Modifier.weight(1f)
             )
         }

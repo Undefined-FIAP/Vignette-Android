@@ -43,9 +43,75 @@
     <string name="cart_accessibility">Carrinho</string>
     <string name="sommelier_accessibility">Perguntar ao sommelier</string>
     <string name="navigation_home">Início</string>
-    <string name="navigation_collections">Coleções</string>
     <string name="navigation_community">Comunidade</string>
+    <string name="navigation_orders">Pedidos</string>
     <string name="navigation_cellar">Adega</string>
+    <string name="profile_accessibility">Abrir menu do perfil</string>
+    <string name="profile_sign_out">Sair</string>
+    <string name="toast_reservations">Reservas em breve.</string>
+    <string name="toast_add_cellar">Adição à adega em breve.</string>
+    <string name="toast_support">Suporte em breve.</string>
+    <string name="community_title">Conhecimento &amp;\nEncontros</string>
+    <string name="community_intro">Explore a arte da viticultura por meio de conteúdos selecionados e encontros para quem aprecia vinho.</string>
+    <string name="community_education_title">Central de Educação</string>
+    <string name="community_masterclass_category">MASTERCLASS</string>
+    <string name="community_masterclass_title">Dominando o Servir: Como Abrir uma Garrafa</string>
+    <string name="community_masterclass_description">Descubra técnicas para decantar e preservar vinhos.</string>
+    <string name="community_glasses_category">TAÇAS</string>
+    <string name="community_glasses_title">O Recipiente Importa: Um Guia para Taças de Vinho</string>
+    <string name="community_cellar_category">ADEGA</string>
+    <string name="community_cellar_title">Segredos da Adega: Armazenando sua Coleção</string>
+    <string name="community_cellar_description">Aprenda a proteger suas safras mais valiosas ao longo do tempo.</string>
+    <string name="community_events_title">Encontros da Comunidade</string>
+    <string name="community_events_description">Junte-se aos nossos sommeliers para degustações e passeios exclusivos.</string>
+    <string name="community_event_one_date">15 de outubro de 2026</string>
+    <string name="community_event_one_title">Degustação ao Pôr do Sol no Domaine de la Lune</string>
+    <string name="community_event_one_location">Borgonha, França</string>
+    <string name="community_event_two_date">02 de novembro de 2026</string>
+    <string name="community_event_two_title">Tour pela Adega Histórica</string>
+    <string name="community_event_two_location">Napa Valley, EUA</string>
+    <string name="community_reserve_action">Reservar agora</string>
+    <string name="detail_bottle_description">Garrafa Domaine de la Lune Pinot Noir 2018</string>
+    <string name="detail_origin">GRAND CRU · BORGONHA, FRANÇA</string>
+    <string name="detail_name">Domaine de la Lune\nPinot Noir 2018</string>
+    <string name="detail_price">R$ 120,00</string>
+    <string name="detail_add_cellar">Adicionar à adega</string>
+    <string name="detail_type_label">Tipo</string>
+    <string name="detail_type_value">Tinto</string>
+    <string name="detail_grape_label">Uva</string>
+    <string name="detail_grape_value">100% Pinot Noir</string>
+    <string name="detail_region_label">Região</string>
+    <string name="detail_region_value">Borgonha</string>
+    <string name="detail_alcohol_label">Teor alcoólico</string>
+    <string name="detail_alcohol_value">13,5%</string>
+    <string name="detail_tasting_title">Notas de Degustação</string>
+    <string name="detail_aroma_label">Aroma</string>
+    <string name="detail_aroma_description">Cereja, framboesa e especiarias sutis</string>
+    <string name="detail_flavor_label">Perfil de sabor</string>
+    <string name="detail_flavor_description">Taninos sedosos, acidez vibrante e final longo e elegante.</string>
+    <string name="detail_pairings_title">Combinações</string>
+    <string name="detail_pairings_description">Realce as notas deste Pinot Noir com combinações culinárias selecionadas.</string>
+    <string name="detail_pairing_cheese">Queijos artesanais</string>
+    <string name="detail_pairing_duck">Peito de pato assado</string>
+    <string name="detail_pairing_cake">Torta de trufa de chocolate</string>
+    <string name="tracking_title">A Jornada da\nGarrafa</string>
+    <string name="tracking_order_number">PEDIDO #VN-88291</string>
+    <string name="tracking_eta_label">Previsão de Chegada</string>
+    <string name="tracking_eta_date">Sexta-feira, 25 de Out</string>
+    <string name="tracking_stage_cellar_title">Adega Climatizada</string>
+    <string name="tracking_stage_cellar_description">Sua seleção foi escolhida a dedo em nossa adega com temperatura controlada.</string>
+    <string name="tracking_stage_packaging_title">Embalagem à Prova de Choque</string>
+    <string name="tracking_stage_packaging_description">Protegido em nossa embalagem ecológica exclusiva para garantir a integridade estrutural.</string>
+    <string name="tracking_stage_shipping_title">Despacho Cuidadoso</string>
+    <string name="tracking_stage_shipping_description">Entregue à nossa transportadora especializada em vinhos para um trânsito seguro.</string>
+    <string name="tracking_stage_delivery_title">Saiu para Entrega</string>
+    <string name="tracking_stage_delivery_description">Sua entrega de nível sommelier chegará em breve.</string>
+    <string name="tracking_status_completed">Concluído</string>
+    <string name="tracking_status_in_progress">Em andamento</string>
+    <string name="tracking_status_next">Próximo</string>
+    <string name="tracking_delivery_instructions">INSTRUÇÕES DE ENTREGA</string>
+    <string name="tracking_delivery_hint">Ex.: Deixar na portaria...</string>
+    <string name="tracking_contact_support">Contatar suporte do sommelier</string>
     <string name="home_hero_subtitle">O prazer de descobrir</string>
     <string name="home_hero_title">Descubra sua\nSafra Perfeita</string>
     <string name="home_featured_title">Seleções em Destaque</string>
@@ -56,18 +122,21 @@
     <string name="wine_favorite_accessibility">Favoritar %1$s</string>
     <string name="wine_add_to_cart">Adicionar ao carrinho</string>
     <string name="wine_luminaire_name" translatable="false">Château Luminaire</string>
-    <string name="wine_luminaire_detail" translatable="false">Cabernet Sauvignon, 2021</string>
-    <string name="wine_luminaire_price" translatable="false">$145.00</string>
-    <string name="wine_reves_name" translatable="false">Domaine des Rêves</string>
-    <string name="wine_reves_detail" translatable="false">Pinot Noir, 2018</string>
-    <string name="wine_reves_price" translatable="false">$89.00</string>
-    <string name="wine_antico_name" translatable="false">Valle Antico</string>
-    <string name="wine_antico_detail" translatable="false">Chardonnay, 2022</string>
-    <string name="wine_antico_price" translatable="false">$112.00</string>
+    <string name="wine_luminaire_detail" translatable="false">Cabernet Sauvignon, 2018</string>
+    <string name="wine_luminaire_price" translatable="false">R$ 145,00</string>
+    <string name="wine_reves_name" translatable="false">Domaine de l\'Aube</string>
+    <string name="wine_reves_detail" translatable="false">Chardonnay, 2021</string>
+    <string name="wine_reves_price" translatable="false">R$ 95,00</string>
+    <string name="wine_antico_name" translatable="false">Reserva Nostalgia</string>
+    <string name="wine_antico_detail" translatable="false">Pinot Noir, 2019</string>
+    <string name="wine_antico_price" translatable="false">R$ 180,00</string>
     <string name="wine_tag_velvety">Aveludado</string>
     <string name="wine_tag_oak">Carvalho</string>
     <string name="wine_tag_fruity">Frutado</string>
     <string name="wine_tag_elegant">Elegante</string>
     <string name="wine_tag_fresh">Fresco</string>
     <string name="wine_tag_creamy">Cremoso</string>
+    <string name="wine_tag_tannic">Tânico</string>
+    <string name="wine_tag_citrus">Cítrico</string>
+    <string name="wine_tag_earthy">Terroso</string>
 </resources>

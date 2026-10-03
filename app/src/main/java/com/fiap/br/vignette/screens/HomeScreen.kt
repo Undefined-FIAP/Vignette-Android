@@ -55,29 +55,31 @@ private val featuredWines = listOf(
         nameRes = R.string.wine_luminaire_name,
         detailRes = R.string.wine_luminaire_detail,
         priceRes = R.string.wine_luminaire_price,
-        imageRes = R.drawable.image_wine_1,
-        tagRes = listOf(R.string.wine_tag_velvety, R.string.wine_tag_oak)
+        imageRes = R.drawable.home_wine_1,
+        tagRes = listOf(R.string.wine_tag_tannic, R.string.wine_tag_oak)
     ),
     WineProduct(
         nameRes = R.string.wine_reves_name,
         detailRes = R.string.wine_reves_detail,
         priceRes = R.string.wine_reves_price,
-        imageRes = R.drawable.image_wine_3,
-        tagRes = listOf(R.string.wine_tag_fruity, R.string.wine_tag_elegant)
+        imageRes = R.drawable.home_wine_2,
+        tagRes = listOf(R.string.wine_tag_fresh, R.string.wine_tag_citrus)
     ),
     WineProduct(
         nameRes = R.string.wine_antico_name,
         detailRes = R.string.wine_antico_detail,
         priceRes = R.string.wine_antico_price,
-        imageRes = R.drawable.image_wine_2,
-        tagRes = listOf(R.string.wine_tag_fresh, R.string.wine_tag_creamy)
+        imageRes = R.drawable.home_wine_3,
+        tagRes = listOf(R.string.wine_tag_earthy, R.string.wine_tag_fruity)
     )
 )
 
 @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
-    onNotice: (Int) -> Unit = {}
+    onNotice: (Int) -> Unit = {},
+    onProductClick: () -> Unit = {},
+    onViewAllClick: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -86,7 +88,7 @@ fun HomeScreen(
     ) {
         HeroSection()
         SearchBar(onNotice)
-        FeaturedSection(onNotice)
+        FeaturedSection(onNotice, onProductClick, onViewAllClick)
         EditorialNote()
         WinePairingSection()
         Spacer(Modifier.height(72.dp))
@@ -104,7 +106,7 @@ private fun HeroSection() {
             .clip(RoundedCornerShape(22.dp))
     ) {
         Image(
-            painter = painterResource(R.drawable.image_wine_discover),
+            painter = painterResource(R.drawable.home_hero),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = androidx.compose.ui.layout.ContentScale.Crop
@@ -168,7 +170,7 @@ private fun SearchBar(onNotice: (Int) -> Unit) {
 }
 
 @Composable
-private fun FeaturedSection(onNotice: (Int) -> Unit) {
+private fun FeaturedSection(onNotice: (Int) -> Unit, onProductClick: () -> Unit, onViewAllClick: () -> Unit) {
     Column(modifier = Modifier.padding(top = 26.dp)) {
         Row(
             modifier = Modifier
@@ -184,7 +186,7 @@ private fun FeaturedSection(onNotice: (Int) -> Unit) {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            TextButton(onClick = { onNotice(R.string.toast_view_all) }) {
+            TextButton(onClick = onViewAllClick) {
                 Text(
                     text = stringResource(R.string.home_view_all),
                     color = MaterialTheme.colorScheme.primary,
@@ -206,6 +208,7 @@ private fun FeaturedSection(onNotice: (Int) -> Unit) {
                     price = stringResource(wine.priceRes),
                     imageRes = wine.imageRes,
                     tags = wine.tagRes.map { stringResource(it) },
+                    onCardClick = onProductClick,
                     onFavoriteClick = { onNotice(R.string.toast_favorite) },
                     onAddClick = { onNotice(R.string.toast_add_cart) }
                 )

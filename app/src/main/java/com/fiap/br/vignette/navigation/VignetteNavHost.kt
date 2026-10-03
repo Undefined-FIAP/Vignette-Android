@@ -6,8 +6,12 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import com.fiap.br.vignette.R
 import com.fiap.br.vignette.screens.HomeScreen
+import com.fiap.br.vignette.screens.CommunityScreen
 import com.fiap.br.vignette.screens.LoginScreen
+import com.fiap.br.vignette.screens.OrderTrackingScreen
+import com.fiap.br.vignette.screens.ProductDetailScreen
 import com.fiap.br.vignette.screens.RegisterScreen
 
 @Composable
@@ -38,7 +42,20 @@ fun VignetteNavHost(
             )
         }
         composable(ScreenRoutes.Home.route) {
-            HomeScreen(onNotice = { showToast(resources.getString(it)) })
+            HomeScreen(
+                onNotice = { showToast(resources.getString(it)) },
+                onProductClick = { navController.navigate(ScreenRoutes.ProductDetail.route) },
+                onViewAllClick = { navController.navigate(ScreenRoutes.ProductDetail.route) }
+            )
+        }
+        composable(ScreenRoutes.Community.route) {
+            CommunityScreen(onReserve = { showToast(resources.getString(R.string.toast_reservations)) })
+        }
+        composable(ScreenRoutes.ProductDetail.route) {
+            ProductDetailScreen(onAddToCellar = { showToast(resources.getString(R.string.toast_add_cellar)) })
+        }
+        composable(ScreenRoutes.OrderTracking.route) {
+            OrderTrackingScreen(onContactSupport = { showToast(resources.getString(R.string.toast_support)) })
         }
     }
 }

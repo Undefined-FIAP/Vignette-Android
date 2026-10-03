@@ -2,6 +2,7 @@ package com.fiap.br.vignette.components
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,11 +51,12 @@ fun WineProductCard(
     @DrawableRes imageRes: Int,
     tags: List<String>,
     modifier: Modifier = Modifier,
+    onCardClick: () -> Unit = {},
     onFavoriteClick: () -> Unit = {},
     onAddClick: () -> Unit = {}
 ) {
     Card(
-        modifier = modifier.width(222.dp),
+        modifier = modifier.width(222.dp).clickable(onClick = onCardClick),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
@@ -164,7 +166,7 @@ private fun WineProductCardPreview() {
             name = stringResource(R.string.wine_luminaire_name),
             detail = stringResource(R.string.wine_luminaire_detail),
             price = stringResource(R.string.wine_luminaire_price),
-            imageRes = R.drawable.image_wine_1,
+            imageRes = R.drawable.home_wine_1,
             tags = listOf(stringResource(R.string.wine_tag_velvety), stringResource(R.string.wine_tag_oak)),
             modifier = Modifier.padding(16.dp)
         )

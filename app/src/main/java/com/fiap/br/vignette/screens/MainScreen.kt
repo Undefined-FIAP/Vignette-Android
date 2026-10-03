@@ -21,26 +21,38 @@ import com.fiap.br.vignette.navigation.VignetteNavHost
 fun MainScreen(showToast: (message: String) -> Unit) {
     val navController = rememberNavController()
     val current by navController.currentBackStackEntryAsState()
-    val isHome = current?.destination?.route == ScreenRoutes.Home.route
-    val cartMessage = stringResource(R.string.toast_cart)
-    val navigationMessage = stringResource(R.string.toast_navigation)
+    val route = current?.destination?.route
+    val isMainContent = route == ScreenRoutes.Home.route || route == ScreenRoutes.Community.route || route == ScreenRoutes.ProductDetail.route || route == ScreenRoutes.OrderTracking.route
     val sommelierMessage = stringResource(R.string.toast_sommelier)
+    val cartMessage = stringResource(R.string.toast_cart)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
-            if (isHome) {
-                VignetteTopAppBar(onCartClick = { showToast(cartMessage) })
+            if (isMainContent) {
+                VignetteTopAppBar(
+                    onCartClick = { showToast(cartMessage) },
+                    onSignOutClick = {
+                        navController.popBackStack(ScreenRoutes.Login.route, inclusive = false)
+                    }
+                )
             }
         },
         bottomBar = {
-            if (isHome) {
-                VignetteBottomAppBar(onItemClick = { showToast(navigationMessage) })
+            if (isMainContent) {
+                VignetteBottomAppBar(selectedRoute = route ?: ScreenRoutes.Home.route, onItemClick = { destination ->
+                    if (route != destination) {
+                        navController.navigate(destination) {
+                            launchSingleTop = true
+                            popUpTo(ScreenRoutes.Home.route)
+                        }
+                    }
+                })
             }
         },
         floatingActionButton = {
-            if (isHome) {
+            if (isMainContent) {
                 SommelierFloatingActionButton(onClick = { showToast(sommelierMessage) })
             }
         }

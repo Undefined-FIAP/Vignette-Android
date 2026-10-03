@@ -7,5 +7,8 @@ sealed class ScreenRoutes(val route: String) {
     data object Register : ScreenRoutes("register")
 
     data object Home : ScreenRoutes("home")
+    data object Community : ScreenRoutes("community")
+    data object ProductDetail : ScreenRoutes("product_detail")
+    data object OrderTracking : ScreenRoutes("order_tracking")
 
 }

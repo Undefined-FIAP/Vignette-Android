@@ -2,7 +2,7 @@
 
 Aplicativo Android desenvolvido como projeto inicial de faculdade, com foco na interface e na navegação de uma experiência de descoberta de vinhos.
 
-O app apresenta telas de Login e Registro, uma seleção de rótulos e sugestões de harmonização, com uma identidade visual em tons de vinho e creme.
+O app apresenta telas de Login e Registro, Home, Comunidade, detalhe de um vinho e rastreamento de pedido. É um protótipo de telas em Compose, inspirado no Figma e nos conteúdos e imagens mock da aplicação web.
 
 ## Tecnologias
 
@@ -12,13 +12,16 @@ O app apresenta telas de Login e Registro, uma seleção de rótulos e sugestõe
 
 ## Fluxo do app
 
-O aplicativo inicia no Login. O botão **Entrar** abre a Home, enquanto **Criar conta** leva ao Registro. No Registro, **Criar conta** e **Já tenho uma conta** retornam ao Login.
+O aplicativo inicia no Login. **Entrar** abre a Home; **Criar conta** leva ao Registro. Na Home, os cartões levam ao detalhe de exemplo. A barra inferior abre Início, Comunidade, Pedidos e Adega. No topo, a bolsa representa o carrinho e o ícone de perfil oferece a opção de sair para o Login.
 
 ```mermaid
 flowchart LR
     Login -->|Entrar|Home
     Login -->|Criar conta|Registro
     Registro -->|Criar conta ou Já tenho uma conta|Login
+    Home --> Comunidade
+    Home --> Detalhe
+    Home --> Rastreamento
 ```
 
 ### Login e Registro
@@ -46,4 +49,4 @@ A Home reúne os vinhos em destaque e uma seção com sugestões de harmonizaç�
 
 ## Estado do projeto
 
-Este é um protótipo de interface. Login e Registro demonstram a navegação, sem autenticação ou persistência de usuários. Busca, favoritos, carrinho, sommelier e os demais itens da barra inferior exibem mensagens de funcionalidades futuras.
+Este é um protótipo de interface, sem autenticação, pedidos reais ou persistência de usuários. As ações de reserva, suporte, favoritos e carrinho ainda exibem mensagens de demonstração; o detalhe e o rastreamento mostram dados estáticos do Figma.
