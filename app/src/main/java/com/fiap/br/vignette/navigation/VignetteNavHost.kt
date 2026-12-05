@@ -1,18 +1,28 @@
 package com.fiap.br.vignette.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.fiap.br.vignette.R
+import com.fiap.br.vignette.data.Produto
 import com.fiap.br.vignette.screens.HomeScreen
 import com.fiap.br.vignette.screens.CommunityScreen
+import com.fiap.br.vignette.screens.EstoqueScreen
 import com.fiap.br.vignette.screens.LoginScreen
 import com.fiap.br.vignette.screens.OrderTrackingScreen
 import com.fiap.br.vignette.screens.ProductDetailScreen
+import com.fiap.br.vignette.screens.ProdutoFormScreen
 import com.fiap.br.vignette.screens.RegisterScreen
+import com.fiap.br.vignette.viewmodel.EstoqueViewModel
 
 @Composable
 fun VignetteNavHost(
@@ -21,6 +31,7 @@ fun VignetteNavHost(
     modifier: Modifier = Modifier
 ) {
     val resources = LocalResources.current
+    val estoqueViewModel: EstoqueViewModel = viewModel(factory = EstoqueViewModel.Factory)
 
     NavHost(
         navController = navController,
@@ -59,6 +70,38 @@ fun VignetteNavHost(
                 onBackClick = { navController.popBackStack() },
                 onContactSupport = { showToast(resources.getString(R.string.toast_support)) }
             )
+        }
+        composable(ScreenRoutes.Stock.route) {
+            val produtos by estoqueViewModel.produtos.collectAsStateWithLifecycle()
+            val busca by estoqueViewModel.busca.collectAsStateWithLifecycle()
+            EstoqueScreen(
+                produtos = produtos,
+                busca = busca,
+                onBuscaChange = { estoqueViewModel.busca.value = it },
+                onNovoClick = { navController.navigate(ScreenRoutes.ProductForm.create()) },
+                onEditarClick = { navController.navigate(ScreenRoutes.ProductForm.create(it.id)) },
+                onExcluir = { estoqueViewModel.excluir(it) }
+            )
+        }
+        composable(
+            ScreenRoutes.ProductForm.route,
+            arguments = listOf(navArgument("id") { type = NavType.LongType; defaultValue = 0L })
+        ) { entry ->
+            val id = entry.arguments?.getLong("id") ?: 0L
+            val produto by produceState<Produto?>(null, id) {
+                value = if (id != 0L) estoqueViewModel.buscarPorId(id) else null
+            }
+            // espera carregar o produto antes de montar o formulario de edicao
+            if (id == 0L || produto != null) {
+                ProdutoFormScreen(
+                    produto = produto,
+                    onSalvar = {
+                        estoqueViewModel.salvar(it)
+                        navController.popBackStack()
+                    },
+                    onBackClick = { navController.popBackStack() }
+                )
+            }
         }
     }
 }

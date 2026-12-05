@@ -22,7 +22,7 @@ fun MainScreen(showToast: (message: String) -> Unit) {
     val navController = rememberNavController()
     val current by navController.currentBackStackEntryAsState()
     val route = current?.destination?.route
-    val isMainContent = route == ScreenRoutes.Home.route || route == ScreenRoutes.Community.route || route == ScreenRoutes.ProductDetail.route
+    val isMainContent = route == ScreenRoutes.Home.route || route == ScreenRoutes.Community.route || route == ScreenRoutes.ProductDetail.route || route == ScreenRoutes.Stock.route
     val cartMessage = stringResource(R.string.toast_cart)
 
     Scaffold(
@@ -51,7 +51,7 @@ fun MainScreen(showToast: (message: String) -> Unit) {
             }
         },
         floatingActionButton = {
-            if (isMainContent) {
+            if (isMainContent && route != ScreenRoutes.Stock.route) {
                 OrdersFloatingActionButton(onClick = { navController.navigate(ScreenRoutes.OrderTracking.route) })
             }
         }
