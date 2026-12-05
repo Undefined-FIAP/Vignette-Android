@@ -9,10 +9,11 @@ O app apresenta telas de Login e Registro, Home, Comunidade, detalhe de um vinho
 - Kotlin
 - Jetpack Compose e Material 3
 - Navigation Compose
+- Room (banco local SQLite) com KSP
 
 ## Fluxo do app
 
-O aplicativo inicia no Login. **Entrar** abre a Home; **Criar conta** leva ao Registro. Na Home, os cartões levam ao detalhe de exemplo. A barra inferior abre Início, Comunidade e Adega. O botão flutuante abre Pedidos em tela cheia, com um controle para voltar. No topo das outras telas, a bolsa representa o carrinho e o ícone de perfil oferece a opção de sair para o Login.
+O aplicativo inicia no Login. **Entrar** abre a Home; **Criar conta** leva ao Registro. Na Home, os cartões levam ao detalhe de exemplo. A barra inferior abre Início, Comunidade, Adega e Estoque. O botão flutuante abre Pedidos em tela cheia, com um controle para voltar. No topo das outras telas, a bolsa representa o carrinho e o ícone de perfil oferece a opção de sair para o Login.
 
 ```mermaid
 flowchart LR
@@ -38,6 +39,18 @@ flowchart LR
 | --- | --- |
 | <img src="screenshots/screenshot_cellar.png" alt="Detalhe do vinho na Adega" width="260"> | <img src="screenshots/screenshot_order.png" alt="Rastreamento de pedido" width="260"> |
 
+## Estoque (Fase 4)
+
+A aba **Estoque** guarda os produtos da vinheria no celular usando Room. Dá para cadastrar, buscar pelo nome, editar e excluir (com confirmação). Na primeira abertura o app insere seis produtos de exemplo.
+
+O código fica em `data/` (entidade `Produto`, `ProdutoDao`, `AppDatabase` e `ProdutoRepository`), `viewmodel/EstoqueViewModel.kt` e nas telas `EstoqueScreen` e `ProdutoFormScreen`.
+
+Testes do DAO (precisa de um emulador aberto):
+
+```sh
+./gradlew connectedDebugAndroidTest
+```
+
 ## Como executar
 
 1. Abra o projeto no Android Studio.
@@ -47,4 +60,4 @@ flowchart LR
 
 ## Estado do projeto
 
-Este é um protótipo de interface, sem autenticação, pedidos reais ou persistência de usuários. As ações de reserva, suporte, favoritos e carrinho ainda exibem mensagens de demonstração; o detalhe e o rastreamento mostram dados estáticos do Figma.
+Este é um protótipo de interface, sem autenticação, pedidos reais ou persistência de usuários. Só o estoque é salvo no banco local. As ações de reserva, suporte, favoritos e carrinho ainda exibem mensagens de demonstração; o detalhe e o rastreamento mostram dados estáticos do Figma.
