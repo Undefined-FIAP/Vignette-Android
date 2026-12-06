@@ -16,6 +16,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -82,7 +83,15 @@ fun ProdutoFormScreen(
             Text(stringResource(R.string.product_category), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 categoriasProduto.forEach { opcao ->
-                    FilterChip(selected = categoria == opcao, onClick = { categoria = opcao }, label = { Text(opcao) })
+                    FilterChip(
+                        selected = categoria == opcao,
+                        onClick = { categoria = opcao },
+                        label = { Text(opcao) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.primary
+                        )
+                    )
                 }
             }
             VignetteTextField(uva, { uva = it }, stringResource(R.string.product_grape), Modifier.fillMaxWidth())
